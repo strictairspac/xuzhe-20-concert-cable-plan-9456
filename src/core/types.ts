@@ -13,4 +13,13 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type SlotRef = { id: string; label: string }
+export type TicketLine = { id: string; name: string; from: string; to: string; edges: SlotRef[]; verified: boolean }
+export type Measure = { id: string; lineId: string; result: '通' | '断'; at: string; retracted: boolean }
+export type Ticket = {
+  id: string; runId: string; scenario: string; at: string; note: string
+  signedAt: string; handoffNote: string
+  slots: SlotRef[]; lines: TicketLine[]; measures: Measure[]
+  closed?: { at: string; slots: SlotRef[] }
+}
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; tickets: Ticket[]; role: Role }
